@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>gurl how much?</title>
+
+  <!-- iOS Standalone Web App (Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="gurl how much?" />
+  <meta name="theme-color" id="meta-theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- Direct link to your icon-180.png (same folder as index.html) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="icon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      /* Light Mode - Apple Wallet monochrome */
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #ececf1;
+      --surface-3: #e0e0e6;
+      --text: #0a0a0c;
+      --muted: #6c6c72;
+      --accent: #111113;
+      --accent-text: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --tab-bg: rgba(242, 242, 247, 0.85);
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --warn-text: #92400e;
+      --warn-border: rgba(217, 119, 6, 0.28);
+      --tip-bg: rgba(0, 0, 0, 0.05);
+      --tip-text: #2c2c30;
+      --danger: #d70015;
+      --danger-bg: rgba(215, 0, 21, 0.09);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      /* Dark Mode - OLED Black for iPhone 15 Pro */
+      --bg: #000000;
+      --surface: #141416;
+      --surface-2: #1f1f23;
+      --surface-3: #2b2b30;
+      --text: #f5f5f7;
+      --muted: #8e8e93;
+      --accent: #f5f5f7;
+      --accent-text: #0a0a0c;
+      --border: rgba(255, 255, 255, 0.1);
+      --tab-bg: rgba(16, 16, 18, 0.84);
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(251, 191, 36, 0.25);
+      --tip-bg: rgba(255, 255, 255, 0.07);
+      --tip-text: #d1d1d6;
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.14);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    /* Sticky Header respecting Dynamic Island */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--tab-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: calc(var(--safe-top) + 12px) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #202a36;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: "Inter", -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rates-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .rates-btn:active {
+      transform: scale(0.96);
+      opacity: 0.75;
+    }
+
+    main {
+      flex: 1;
+      padding: 14px 16px calc(86px + var(--safe-bottom));
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .segmented.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.25;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Titanium SmartCard Preview */
+    .wallet-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      color: #f5f5f7;
+      background: linear-gradient(135deg, #4b4d52 0%, #2b2d31 52%, #18181b 100%);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: background 0.3s ease;
+    }
+
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.16), transparent 55%),
+                  repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px);
+      pointer-events: none;
+    }
+
+    .wallet-card.eur {
+      background: linear-gradient(135deg, #52555c 0%, #30333a 52%, #181a1f 100%);
+    }
+
+    .wallet-card.gbp {
+      background: linear-gradient(135deg, #3c3d42 0%, #232428 52%, #121215 100%);
+    }
+
+    .card-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chip {
+      width: 36px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #d4d4d8 0%, #9ca3af 55%, #71717a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+    }
+
+    .chip::after {
+      content: "";
+      position: absolute;
+      inset: 6px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      border-radius: 2px;
+    }
+
+    .curr-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .curr-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #e5e5ea;
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 38px;
+      height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.16s ease;
+    }
+
+    .curr-btn.active {
+      background: #ffffff;
+      color: #0a0a0c;
+      border-color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .card-mid {
+      position: relative;
+      margin: 18px 0 14px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      color: rgba(245, 245, 247, 0.65);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .card-brand {
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: rgba(255, 255, 255, 0.85);
+      direction: ltr;
+    }
+
+    .mc-dots {
+      display: flex;
+      align-items: center;
+      direction: ltr;
+    }
+
+    .mc-dots span {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mc-dots .d1 {
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .mc-dots .d2 {
+      background: rgba(255, 255, 255, 0.72);
+      margin-left: -8px;
+    }
+
+    .sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 14px 4px 8px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .method-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 11px 8px;
+      border-radius: 13px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .pill-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .input-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .amount-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .amount-box:focus-within {
+      border-color: var(--text);
+    }
+
+    .amount-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: "Inter", -apple-system, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .amount-input::placeholder {
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    .amount-sym {
+      font-family: "Inter", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 10px;
+      user-select: none;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      direction: ltr;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-3);
+    }
+
+    .inline-num {
+      width: 78px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 8px;
+      border-radius: 10px;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+    }
+
+    .inline-num:focus {
+      border-color: var(--text);
+    }
+
+    .toggle-list {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-item:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .toggle-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-switch span {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-3);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .ios-switch span::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      top: 2px;
+      left: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .ios-switch input:checked + span {
+      background: #34c759;
+    }
+
+    .ios-switch input:checked + span::before {
+      transform: translateX(20px);
+    }
+
+    .ios-switch input:disabled + span {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .banner {
+      display: none;
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .banner.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .banner.tip {
+      background: var(--tip-bg);
+      color: var(--tip-text);
+      border: 1px solid var(--border);
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 13.5px;
+    }
+
+    .res-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .res-val {
+      font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .fee-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .res-total {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .res-total .res-label {
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .res-total .res-val {
+      font-size: 26px;
+      letter-spacing: -0.5px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      opacity: 0.85;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .hist-main {
+      font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .hist-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hist-right {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .del-btn {
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .fee-table th {
+      text-align: right;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11.5px;
+      padding: 6px 4px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fee-table td {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .fee-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .num-ltr {
+      font-family: "Inter", sans-serif;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 600;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+    }
+
+    .settings-label {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .settings-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .danger-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease;
+    }
+
+    .danger-btn:active {
+      transform: scale(0.98);
+    }
+
+    .danger-btn.armed {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--tab-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .tab-inner {
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 0;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn svg {
+      width: 23px;
+      height: 23px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+    }
+
+    .cc-extra-row {
+      display: none;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .cc-extra-row.show {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cc-preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .cc-preset-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" id="brand-icon-box">
+          <img
+            src="icon-180.png"
+            alt="gurl how much?"
+            onerror="this.remove(); document.getElementById('brand-icon-box').textContent='₪';"
+          />
+        </div>
+        <div>
+          <div class="brand-name">gurl how much?</div>
+          <div class="brand-sub">حاسبة عمولة كرتيس البريد</div>
+        </div>
+      </div>
+
+      <a class="rates-btn" href="https://israelpost.co.il" target="_blank" rel="noopener noreferrer">
+        <span>أسعار الصرف</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <!-- TAB 1: CALCULATOR -->
+      <section id="pane-calc" class="tab-pane active">
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" id="mode-deposit" onclick="setMode('deposit')">بدي أعبي ← قديش أدفع؟</button>
+          <button class="seg-btn" id="mode-cash" onclick="setMode('cash')">معي كاش ← قديش بيدخل؟</button>
+        </div>
+
+        <div class="wallet-card" id="wallet-card">
+          <div class="card-row">
+            <div class="chip"></div>
+            <div class="curr-pills">
+              <button class="curr-btn active" id="curr-ILS" onclick="selectCurrency('ILS')">₪</button>
+              <button class="curr-btn" id="curr-EUR" onclick="selectCurrency('EUR')">€</button>
+              <button class="curr-btn" id="curr-GBP" onclick="selectCurrency('GBP')">£</button>
+            </div>
+          </div>
+          <div class="card-mid">
+            <div class="card-kicker">كرتيس بريد إسرائيل القابل للشحن</div>
+            <div class="card-title" id="card-wallet-name">محفظة الشيكل (ILS)</div>
+          </div>
+          <div class="card-row">
+            <div class="card-brand">SmartCard</div>
+            <div class="mc-dots">
+              <span class="d1"></span>
+              <span class="d2"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label">طريقة الدفع والشحن</div>
+        <div class="method-grid" id="method-grid">
+          <button class="pill-btn active" id="method-cash_ils" onclick="setMethod('cash_ils')">
+            كاش شيكل بالفرع
+            <small id="lbl-cash-ils">2.5% · أدنى 8 ₪</small>
+          </button>
+          <button class="pill-btn" id="method-masav" onclick="setMethod('masav')">
+            حوالة بنكية מס"ב
+            <small id="lbl-masav">2.5% · أدنى 8 ₪</small>
+          </button>
+          <button class="pill-btn" id="method-cash_fc" onclick="setMethod('cash_fc')" style="display: none;">
+            أوراق מט"ח
+            <small id="lbl-cash-fc">2% · أدنى 15.15 ₪</small>
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="input-top">
+            <span id="amount-label">المبلغ المطلوب تعبئته بالكرتيس</span>
+            <span id="amount-sub-hint"></span>
+          </div>
+          <div class="amount-box">
+            <input
+              type="text"
+              inputmode="decimal"
+              class="amount-input"
+              id="amount-input"
+              placeholder="0"
+              autocomplete="off"
+              oninput="handleAmountInput(this)"
+            />
+            <span class="amount-sym" id="amount-symbol">₪</span>
+          </div>
+          <div class="quick-chips" id="quick-chips"></div>
+        </div>
+
+        <div class="panel toggle-list" id="fc-controls" style="display: none;">
+          <div class="toggle-item">
+            <div>
+              <div class="toggle-title">سعر الصرف (<span id="rate-curr-name">EUR</span> ← ₪)</div>
+              <div class="toggle-desc">حط سعر البيع الرسمي بنظام البريد وقت الشحن</div>
+            </div>
+            <div class="settings-unit">
+              <span>₪</span>
+              <input
+                type="text"
+                inputmode="decimal"
+                class="inline-num"
+                id="exchange-rate-input"
+                oninput="handleRateInput(this)"
+              />
+            </div>
+          </div>
+
+          <div class="toggle-item" id="first-load-item">
+            <div>
+              <div class="toggle-title">أول شحنة عند شراء الكرتيس</div>
+              <div class="toggle-desc">إعفاء من العمولة للمحفظة الأجنبية بالدفع بالشيكل</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="first-load-toggle" onchange="calculate()" />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div>
+              <div class="toggle-title">إضافة رسوم بطاقة ائتمان ($3.5–$4)</div>
+              <div class="toggle-desc">لمحفظة اليورو/الباوند فقط فوق عمولة الشحن</div>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="cc-toggle" onchange="calculate()" />
+              <span></span>
+            </label>
+          </div>
+
+          <div class="cc-extra-row" id="cc-extra-row">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button class="cc-preset-btn active" id="cc-35" onclick="setCcUsd(3.5)">$3.50</button>
+              <button class="cc-preset-btn" id="cc-40" onclick="setCcUsd(4.0)">$4.00</button>
+            </div>
+            <div class="settings-unit">
+              <span>$1 =</span>
+              <input
+                type="text"
+                inputmode="decimal"
+                class="inline-num"
+                style="width: 68px;"
+                id="usd-rate-input"
+                oninput="handleUsdRateInput(this)"
+              />
+              <span>₪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="banner warn" id="warning-box"></div>
+        <div class="banner tip" id="tip-box"></div>
+
+        <div class="result-card">
+          <div class="res-row">
+            <span class="res-label" id="res-wallet-label">المبلغ اللي بيدخل عالكرتيس</span>
+            <span class="res-val" id="res-wallet-val">0.00 ₪</span>
+          </div>
+          <div class="res-row" id="res-equiv-row" style="display: none;">
+            <span class="res-label">قيمته بالشيكل قبل العمولة</span>
+            <span class="res-val" id="res-equiv-val">0.00 ₪</span>
+          </div>
+          <div class="res-row">
+            <span class="res-label">العمولة (עמלה)</span>
+            <div class="fee-meta">
+              <span class="badge" id="fee-badge">0%</span>
+              <span class="res-val" id="res-fee-val">0.00 ₪</span>
+            </div>
+          </div>
+          <div class="res-row" id="res-cc-row" style="display: none;">
+            <span class="res-label">رسوم الائتمان الإضافية</span>
+            <span class="res-val" id="res-cc-val">0.00 ₪</span>
+          </div>
+          <div class="res-total">
+            <span class="res-label" id="res-total-label">الإجمالي المطلوب دفعه</span>
+            <span class="res-val" id="res-total-val">0.00 ₪</span>
+          </div>
+
+          <button class="primary-btn" id="save-btn" onclick="saveTransaction()" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span id="save-btn-text">حفظ العملية في السجل</span>
+          </button>
+        </div>
+
+        <div id="history-wrap" style="display: none;">
+          <div class="sec-label">آخر العمليات المحفوظة</div>
+          <div class="panel toggle-list" id="history-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FEES & LIMITS -->
+      <section id="pane-info" class="tab-pane">
+        <div class="sec-label">عمولات الشحن الرسمية (SmartCard)</div>
+        <div class="panel">
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>المحفظة / الطريقة</th>
+                <th>النسبة</th>
+                <th>الحد الأدنى</th>
+                <th>نقطة التحول</th>
+              </tr>
+            </thead>
+            <tbody id="info-fees-body"></tbody>
+          </table>
+          <div class="footer-note" style="text-align: right; margin-top: 10px;">
+            * أول شحنة لمحفظة اليورو أو الباوند لحظة شراء الكرتيس بالشيكل معفاة من العمولة (لو بدّلت كرتيس بتنحسب من الأولى).<br />
+            * شحن محفظة الشيكل ببطاقة ائتمان غير متاح؛ للمحافظ الأجنبية يضاف <span class="num-ltr">$3.5 – $4</span>.
+          </div>
+        </div>
+
+        <div class="sec-label">حدود الشحن والرصيد</div>
+        <div class="panel">
+          <table class="fee-table">
+            <tbody>
+              <tr>
+                <td>أقل شحنة واحدة</td>
+                <td class="num-ltr" style="text-align: left;">100 ₪</td>
+              </tr>
+              <tr>
+                <td>أعلى رصيد بالبطاقة</td>
+                <td class="num-ltr" style="text-align: left;">20,000 ₪</td>
+              </tr>
+              <tr>
+                <td>عدد الشحنات</td>
+                <td style="text-align: left;">مرتين باليوم / 100 بالشهر</td>
+              </tr>
+              <tr>
+                <td>الحد الشهري والسنوي</td>
+                <td style="text-align: left;"><span class="num-ltr">30,000 ₪</span> شهرياً · <span class="num-ltr">180,000 ₪</span> سنوياً</td>
+              </tr>
+              <tr>
+                <td>لأصحاب حساب بالبريد</td>
+                <td style="text-align: left;"><span class="num-ltr">30,000 ₪</span> يومياً · <span class="num-ltr">150,000 ₪</span> شهرياً</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-label">عمولات جانبية مهمة</div>
+        <div class="panel">
+          <table class="fee-table">
+            <tbody>
+              <tr>
+                <td>تحويل بين المحافظ / دفع بعملة أخرى</td>
+                <td class="num-ltr" style="text-align: left;">2.5%</td>
+              </tr>
+              <tr>
+                <td>سحب كسبومات بالبلاد</td>
+                <td class="num-ltr" style="text-align: left;">5 ₪ / 1 € / 1 £</td>
+              </tr>
+              <tr>
+                <td>سحب كسبومات برّا البلاد</td>
+                <td class="num-ltr" style="text-align: left;">12 ₪ / 3 € / 2.5 £</td>
+              </tr>
+              <tr>
+                <td>استرداد رصيد (פדיון)</td>
+                <td style="text-align: left;">شيكل <span class="num-ltr">8 ₪</span> · أجنبي <span class="num-ltr">1%</span></td>
+              </tr>
+              <tr>
+                <td>عدم استخدام لأكثر من سنة</td>
+                <td class="num-ltr" style="text-align: left;">12.11 ₪ / شهر</td>
+              </tr>
+              <tr>
+                <td>إصدار كرتيس جديد</td>
+                <td class="num-ltr" style="text-align: left;">45 ₪</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="banner tip" style="display: block;" id="info-smart-tip"></div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="pane-settings" class="tab-pane">
+        <div class="sec-label">المظهر</div>
+        <div class="panel" style="padding: 10px;">
+          <div class="segmented three" style="margin-bottom: 0;">
+            <button class="seg-btn" id="theme-auto" onclick="setTheme('auto')">تلقائي</button>
+            <button class="seg-btn" id="theme-light" onclick="setTheme('light')">فاتح</button>
+            <button class="seg-btn" id="theme-dark" onclick="setTheme('dark')">داكن</button>
+          </div>
+        </div>
+
+        <div class="sec-label">تعديل نسب العمولات يدوياً (بتنحفظ بجهازك)</div>
+        <div class="panel toggle-list">
+          <div class="settings-row">
+            <span class="settings-label">عمولة الشيكل (كاش / מס"ב)</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-ils-pct" onchange="saveConfigFromInputs()" />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">الحد الأدنى للشيكل</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-ils-min" onchange="saveConfigFromInputs()" />
+              <span>₪</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">أجنبي — دفع بالشيكل بالفرع</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-fc-pct" onchange="saveConfigFromInputs()" />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">أجنبي — حوالة מס"ב</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-masav-pct" onchange="saveConfigFromInputs()" />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">الحد الأدنى للأجنبي (دفع شيكل)</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-fc-min" onchange="saveConfigFromInputs()" />
+              <span>₪</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">أجنبي — أوراق מט"ח</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-fccash-pct" onchange="saveConfigFromInputs()" />
+              <span>%</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">الحد الأدنى لأوراق מט"ח</span>
+            <div class="settings-unit">
+              <input type="text" inputmode="decimal" class="inline-num" id="cfg-fccash-min" onchange="saveConfigFromInputs()" />
+              <span>₪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label">إدارة البيانات</div>
+        <button class="danger-btn" id="btn-reset" onclick="confirmResetConfig(this)">إرجاع تسعيرة البريد الافتراضية (2026)</button>
+        <button class="danger-btn" id="btn-clear-hist" onclick="confirmClearHistory(this)">مسح سجل العمليات</button>
+
+        <div class="footer-note">
+          <strong style="font-family: 'Inter', sans-serif; direction: ltr; display: inline-block;">gurl how much?</strong><br />
+          مصمّم لـ iPhone 15 Pro (393×852 · 3×) — جميع البيانات تحفظ محلياً فقط.
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="التنقل الرئيسي">
+      <div class="tab-inner">
+        <button class="tab-btn active" id="tab-calc" onclick="switchTab('calc')">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="3" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="11" x2="8.01" y2="11" />
+            <line x1="12" y1="11" x2="12.01" y2="11" />
+            <line x1="16" y1="11" x2="16.01" y2="11" />
+            <line x1="8" y1="15" x2="8.01" y2="15" />
+            <line x1="12" y1="15" x2="12.01" y2="15" />
+            <line x1="16" y1="15" x2="16" y2="18" />
+            <line x1="8" y1="18" x2="12" y2="18" />
+          </svg>
+          <span>الحاسبة</span>
+        </button>
+
+        <button class="tab-btn" id="tab-info" onclick="switchTab('info')">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <line x1="7" y1="15" x2="11" y2="15" />
+          </svg>
+          <span>العمولات</span>
+        </button>
+
+        <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>الإعدادات</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_CFG = "ghm_config_v1";
+    const STORAGE_HIST = "ghm_history_v1";
+    const STORAGE_THEME = "ghm_theme_v1";
+
+    const DEFAULT_CONFIG = {
+      ils_pct: 2.5,
+      ils_min: 8.0,
+      fc_pct: 1.0,
+      fc_masav_pct: 0.8,
+      fc_min: 8.0,
+      fc_cash_pct: 2.0,
+      fc_cash_min: 15.15,
+      rate_EUR: 4.05,
+      rate_GBP: 4.85,
+      rate_USD: 3.70,
+      cc_usd: 3.5
+    };
+
+    const CURR_META = {
+      ILS: { symbol: "₪", name: "محفظة الشيكل (ILS)" },
+      EUR: { symbol: "€", name: "محفظة اليورو (EUR)" },
+      GBP: { symbol: "£", name: "محفظة الباوند البريطاني (GBP)" }
+    };
+
+    let config = { ...DEFAULT_CONFIG };
+    let history = [];
+    let currentMode = "deposit";
+    let currentCurrency = "ILS";
+    let currentMethod = "cash_ils";
+    let lastResult = null;
+    let armTimers = {};
+
+    const num = (v, fallback = 0) => {
+      const cleaned = String(v ?? "").replace(",", ".").replace(/[^0-9.]/g, "");
+      const parsed = parseFloat(cleaned);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    };
+
+    const fmt = (n) =>
+      Number(n || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    const fmtClean = (n) =>
+      Number(n || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+
+    const readStorage = (key, fallback) => {
+      try {
+        return localStorage.getItem(key) ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    const writeStorage = (key, val) => {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    };
+
+    // Attach web app manifest pointing directly to icon-180.png (no canvas override)
+    function setupManifest() {
+      try {
+        if (!window.location.protocol.startsWith("http")) return;
+        const iconUrl = new URL("icon-180.png", window.location.href).href;
+        const manifest = {
+          name: "gurl how much?",
+          short_name: "gurl how much?",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#000000",
+          theme_color: "#000000",
+          icons: [{ src: iconUrl, sizes: "180x180", type: "image/png" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    function applyTheme(mode) {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = mode === "dark" || (mode === "auto" && prefersDark);
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("meta-theme-color").content = isDark ? "#000000" : "#f2f2f7";
+      ["auto", "light", "dark"].forEach((m) => {
+        document.getElementById("theme-" + m).classList.toggle("active", m === mode);
+      });
+    }
+
+    function setTheme(mode) {
+      writeStorage(STORAGE_THEME, mode);
+      applyTheme(mode);
+    }
+
+    function switchTab(tab) {
+      ["calc", "info", "settings"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+        document.getElementById("pane-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "info") renderInfoTable();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("mode-deposit").classList.toggle("active", mode === "deposit");
+      document.getElementById("mode-cash").classList.toggle("active", mode === "cash");
+      updateInputLabels();
+      updateQuickChips();
+      calculate();
+    }
+
+    function selectCurrency(curr) {
+      currentCurrency = curr;
+      ["ILS", "EUR", "GBP"].forEach((c) => {
+        document.getElementById("curr-" + c).classList.toggle("active", c === curr);
+      });
+
+      const card = document.getElementById("wallet-card");
+      card.classList.remove("eur", "gbp");
+      if (curr === "EUR") card.classList.add("eur");
+      if (curr === "GBP") card.classList.add("gbp");
+      document.getElementById("card-wallet-name").textContent = CURR_META[curr].name;
+
+      const fcControls = document.getElementById("fc-controls");
+      const methodGrid = document.getElementById("method-grid");
+      const fcBtn = document.getElementById("method-cash_fc");
+
+      if (curr === "ILS") {
+        fcControls.style.display = "none";
+        fcBtn.style.display = "none";
+        methodGrid.classList.remove("cols-3");
+        if (currentMethod === "cash_fc") currentMethod = "cash_ils";
+      } else {
+        fcControls.style.display = "block";
+        fcBtn.style.display = "block";
+        methodGrid.classList.add("cols-3");
+        document.getElementById("rate-curr-name").textContent = curr;
+        document.getElementById("exchange-rate-input").value =
+          curr === "EUR" ? config.rate_EUR : config.rate_GBP;
+      }
+
+      updateMethodButtons();
+      updateInputLabels();
+      updateQuickChips();
+      calculate();
+    }
+
+    function setMethod(method) {
+      currentMethod = method;
+      updateMethodButtons();
+      calculate();
+    }
+
+    function updateMethodButtons() {
+      ["cash_ils", "masav", "cash_fc"].forEach((m) => {
+        document.getElementById("method-" + m).classList.toggle("active", m === currentMethod);
+      });
+
+      if (currentCurrency === "ILS") {
+        const sub = `${fmtClean(config.ils_pct)}% · أدنى ${fmtClean(config.ils_min)} ₪`;
+        document.getElementById("lbl-cash-ils").textContent = sub;
+        document.getElementById("lbl-masav").textContent = sub;
+      } else {
+        document.getElementById("lbl-cash-ils").textContent = `${fmtClean(config.fc_pct)}% · أدنى ${fmtClean(config.fc_min)} ₪`;
+        document.getElementById("lbl-masav").textContent = `${fmtClean(config.fc_masav_pct)}% · أدنى ${fmtClean(config.fc_min)} ₪`;
+        document.getElementById("lbl-cash-fc").textContent = `${fmtClean(config.fc_cash_pct)}% · أدنى ${fmtClean(config.fc_cash_min)} ₪`;
+      }
+
+      const firstLoadToggle = document.getElementById("first-load-toggle");
+      const firstLoadItem = document.getElementById("first-load-item");
+      const disableFirstLoad = currentMethod === "cash_fc";
+      firstLoadToggle.disabled = disableFirstLoad;
+      if (disableFirstLoad) firstLoadToggle.checked = false;
+      firstLoadItem.style.opacity = disableFirstLoad ? "0.45" : "1";
+    }
+
+    function updateInputLabels() {
+      const label = document.getElementById("amount-label");
+      const sym = document.getElementById("amount-symbol");
+      const hint = document.getElementById("amount-sub-hint");
+
+      if (currentMode === "deposit") {
+        label.textContent = "المبلغ المطلوب تعبئته بالكرتيس";
+        sym.textContent = CURR_META[currentCurrency].symbol;
+        hint.textContent = currentCurrency === "ILS" ? "أدنى 100 ₪" : "تحويل تلقائي للشيكل";
+        document.getElementById("res-wallet-label").textContent = "المبلغ اللي بيدخل عالكرتيس";
+        document.getElementById("res-total-label").textContent = "الإجمالي المطلوب دفعه";
+      } else {
+        label.textContent = "المبلغ اللي معك (بالشيكل)";
+        sym.textContent = "₪";
+        hint.textContent = "حسبة عكسية صافية";
+        document.getElementById("res-wallet-label").textContent = "الصافي اللي بيدخل عالكرتيس";
+        document.getElementById("res-total-label").textContent = "المبلغ المدفوع (معك)";
+      }
+    }
+
+    function updateQuickChips() {
+      const wrap = document.getElementById("quick-chips");
+      wrap.innerHTML = "";
+      let vals = [];
+      let sym = "₪";
+
+      if (currentMode === "cash") {
+        vals = [100, 200, 328, 500, 1000, 2000, 5000];
+      } else if (currentCurrency === "ILS") {
+        vals = [100, 200, 320, 500, 1000, 2000, 5000];
+      } else {
+        vals = [50, 100, 200, 500, 1000];
+        sym = CURR_META[currentCurrency].symbol;
+      }
+
+      vals.forEach((v) => {
+        const b = document.createElement("button");
+        b.className = "chip-btn";
+        b.textContent = `${v.toLocaleString("en-US")} ${sym}`;
+        b.onclick = () => {
+          document.getElementById("amount-input").value = v;
+          calculate();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function getFeeRule() {
+      if (currentCurrency === "ILS") {
+        return { pct: config.ils_pct, min: config.ils_min, label: "شيكل" };
+      }
+      if (currentMethod === "masav") {
+        return { pct: config.fc_masav_pct, min: config.fc_min, label: 'מס"ב' };
+      }
+      if (currentMethod === "cash_fc") {
+        return { pct: config.fc_cash_pct, min: config.fc_cash_min, label: 'מט"ח' };
+      }
+      return { pct: config.fc_pct, min: config.fc_min, label: "شيكل بالفرع" };
+    }
+
+    function setCcUsd(val) {
+      config.cc_usd = val;
+      persistConfig();
+      document.getElementById("cc-35").classList.toggle("active", val === 3.5);
+      document.getElementById("cc-40").classList.toggle("active", val === 4.0);
+      calculate();
+    }
+
+    function handleAmountInput(el) {
+      el.value = el.value.replace(",", ".").replace(/[^0-9.]/g, "");
+      const parts = el.value.split(".");
+      if (parts.length > 2) el.value = parts[0] + "." + parts.slice(1).join("");
+      calculate();
+    }
+
+    function handleRateInput(el) {
+      el.value = el.value.replace(",", ".").replace(/[^0-9.]/g, "");
+      const val = num(el.value, 0);
+      if (val > 0) {
+        if (currentCurrency === "EUR") config.rate_EUR = val;
+        if (currentCurrency === "GBP") config.rate_GBP = val;
+        persistConfig();
+      }
+      calculate();
+    }
+
+    function handleUsdRateInput(el) {
+      el.value = el.value.replace(",", ".").replace(/[^0-9.]/g, "");
+      const val = num(el.value, 0);
+      if (val > 0) {
+        config.rate_USD = val;
+        persistConfig();
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const amount = num(document.getElementById("amount-input").value, 0);
+      const isFC = currentCurrency !== "ILS";
+      const rate = isFC ? Math.max(0.01, num(document.getElementById("exchange-rate-input").value, 1)) : 1;
+      const firstLoadChecked = isFC && currentMethod !== "cash_fc" && document.getElementById("first-load-toggle").checked;
+      const ccEnabled = isFC && document.getElementById("cc-toggle").checked;
+
+      document.getElementById("cc-extra-row").classList.toggle("show", ccEnabled);
+      document.getElementById("usd-rate-input").value = config.rate_USD;
+      document.getElementById("cc-35").classList.toggle("active", config.cc_usd === 3.5);
+      document.getElementById("cc-40").classList.toggle("active", config.cc_usd === 4.0);
+
+      const ccFeeILS = ccEnabled ? config.cc_usd * config.rate_USD : 0;
+      const rule = getFeeRule();
+      const r = rule.pct / 100;
+      const m = rule.min;
+      const breakpoint = r > 0 ? m / r : 0;
+
+      const warnBox = document.getElementById("warning-box");
+      const tipBox = document.getElementById("tip-box");
+      warnBox.style.display = "none";
+      tipBox.style.display = "none";
+
+      const saveBtn = document.getElementById("save-btn");
+      const sym = CURR_META[currentCurrency].symbol;
+
+      document.getElementById("res-equiv-row").style.display = isFC ? "flex" : "none";
+      document.getElementById("res-cc-row").style.display = ccEnabled ? "flex" : "none";
+
+      if (amount <= 0) {
+        document.getElementById("res-wallet-val").textContent = `0.00 ${sym}`;
+        document.getElementById("res-equiv-val").textContent = "0.00 ₪";
+        document.getElementById("res-fee-val").textContent = "0.00 ₪";
+        document.getElementById("res-cc-val").textContent = "0.00 ₪";
+        document.getElementById("res-total-val").textContent = "0.00 ₪";
+        document.getElementById("fee-badge").textContent = "0%";
+        saveBtn.disabled = true;
+        lastResult = null;
+        return;
+      }
+
+      let walletAmt = 0;
+      let targetILS = 0;
+      let feeILS = 0;
+      let totalILS = 0;
+      let badgeText = "";
+      let usedMin = false;
+
+      if (currentMode === "deposit") {
+        walletAmt = amount;
+        targetILS = isFC ? walletAmt * rate : walletAmt;
+
+        if (firstLoadChecked) {
+          feeILS = 0;
+          badgeText = "إعفاء أول شحنة (0%)";
+        } else {
+          const pctFee = targetILS * r;
+          if (pctFee < m) {
+            feeILS = m;
+            usedMin = true;
+            const eff = targetILS > 0 ? (feeILS / targetILS) * 100 : 0;
+            badgeText = `حد أدنى (${fmtClean(eff)}%)`;
+          } else {
+            feeILS = pctFee;
+            badgeText = `نسبة ${fmtClean(rule.pct)}%`;
+          }
+        }
+        totalILS = targetILS + feeILS + ccFeeILS;
+      } else {
+        totalILS = amount;
+        const netBudget = totalILS - ccFeeILS;
+
+        if (netBudget <= 0) {
+          badgeText = "غير كافٍ";
+          warnBox.style.display = "block";
+          warnBox.textContent = "المبلغ اللي معك ما بيكفّي حتى رسوم بطاقة الائتمان.";
+        } else if (firstLoadChecked) {
+          feeILS = 0;
+          targetILS = netBudget;
+          walletAmt = isFC ? targetILS / rate : targetILS;
+          badgeText = "إعفاء أول شحنة (0%)";
+        } else if (netBudget <= m) {
+          feeILS = netBudget;
+          badgeText = "أقل من الحد الأدنى للعمولة";
+          warnBox.style.display = "block";
+          warnBox.textContent = `المبلغ (${fmt(netBudget)} ₪) أقل من الحد الأدنى للعمولة (${fmtClean(m)} ₪).`;
+        } else {
+          if (netBudget < breakpoint + m) {
+            feeILS = m;
+            usedMin = true;
+            targetILS = netBudget - m;
+            const eff = (feeILS / targetILS) * 100;
+            badgeText = `حد أدنى (${fmtClean(eff)}%)`;
+          } else {
+            targetILS = netBudget / (1 + r);
+            feeILS = netBudget - targetILS;
+            badgeText = `نسبة ${fmtClean(rule.pct)}%`;
+          }
+          walletAmt = isFC ? targetILS / rate : targetILS;
+        }
+      }
+
+      if (targetILS > 0 && targetILS < 100) {
+        warnBox.style.display = "block";
+        warnBox.textContent = `أقل شحنة مسموحة في البريد هي 100 ₪ (قيمة الشحنة الحالية: ${fmt(targetILS)} ₪).`;
+      } else if (targetILS > 20000) {
+        warnBox.style.display = "block";
+        warnBox.textContent = `الحد الأقصى لرصيد الكرتيس هو 20,000 ₪ (أنت عم تحسب ما يعادل ${fmt(targetILS)} ₪).`;
+      }
+
+      if (usedMin && targetILS > 0 && breakpoint > 0) {
+        tipBox.style.display = "block";
+        tipBox.innerHTML = `انحسب عليك الحد الأدنى (<span class="num-ltr">${fmtClean(m)} ₪</span>) بدل <span class="num-ltr">${fmtClean(rule.pct)}%</span> لأن الشحنة أقل من <span class="num-ltr">${fmtClean(breakpoint)} ₪</span>. لو عبّيت <span class="num-ltr">${fmtClean(breakpoint)} ₪</span> بتظل تدفع نفس العمولة بالضبط.`;
+      }
+
+      document.getElementById("res-wallet-val").textContent = `${fmt(walletAmt)} ${sym}`;
+      document.getElementById("res-equiv-val").textContent = `${fmt(targetILS)} ₪`;
+      document.getElementById("res-fee-val").textContent = `${fmt(feeILS)} ₪`;
+      document.getElementById("res-cc-val").textContent = `${fmt(ccFeeILS)} ₪`;
+      document.getElementById("res-total-val").textContent = `${fmt(totalILS)} ₪`;
+      document.getElementById("fee-badge").textContent = badgeText;
+
+      saveBtn.disabled = false;
+      lastResult = {
+        id: Date.now(),
+        mode: currentMode === "deposit" ? "شحن" : "عكسية",
+        method: rule.label + (firstLoadChecked ? " · أول شحنة" : "") + (ccEnabled ? " + ائتمان" : ""),
+        walletText: `${fmt(walletAmt)} ${sym}`,
+        feeText: `${fmt(feeILS + ccFeeILS)} ₪`,
+        totalText: `${fmt(totalILS)} ₪`,
+        date: new Date().toLocaleDateString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+      };
+    }
+
+    function saveTransaction() {
+      if (!lastResult) return;
+      history.unshift(lastResult);
+      if (history.length > 15) history.pop();
+      writeStorage(STORAGE_HIST, JSON.stringify(history));
+      renderHistory();
+
+      const txt = document.getElementById("save-btn-text");
+      txt.textContent = "تم الحفظ ✓";
+      setTimeout(() => { txt.textContent = "حفظ العملية في السجل"; }, 1200);
+    }
+
+    function deleteHistory(id) {
+      history = history.filter((x) => x.id !== id);
+      writeStorage(STORAGE_HIST, JSON.stringify(history));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const wrap = document.getElementById("history-wrap");
+      const list = document.getElementById("history-list");
+      list.innerHTML = "";
+      if (!history.length) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "block";
+      history.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const left = document.createElement("div");
+        const lMain = document.createElement("div");
+        lMain.className = "hist-main";
+        lMain.textContent = item.walletText;
+        const lSub = document.createElement("div");
+        lSub.className = "hist-sub";
+        lSub.textContent = `${item.mode} · ${item.method} · ${item.date}`;
+        left.append(lMain, lSub);
+
+        const right = document.createElement("div");
+        right.className = "hist-right";
+        const rText = document.createElement("div");
+        const rMain = document.createElement("div");
+        rMain.className = "hist-main";
+        rMain.textContent = item.totalText;
+        const rSub = document.createElement("div");
+        rSub.className = "hist-sub";
+        rSub.textContent = `عمولة ${item.feeText}`;
+        rText.append(rMain, rSub);
+
+        const del = document.createElement("button");
+        del.className = "del-btn";
+        del.setAttribute("aria-label", "حذف");
+        del.textContent = "×";
+        del.onclick = () => deleteHistory(item.id);
+
+        right.append(rText, del);
+        row.append(left, right);
+        list.appendChild(row);
+      });
+    }
+
+    function renderInfoTable() {
+      const body = document.getElementById("info-fees-body");
+      const bp = (min, pct) => (pct > 0 ? `${fmtClean(min / (pct / 100))} ₪` : "—");
+      body.innerHTML = `
+        <tr>
+          <td>شيكل (كاش أو מס"ב)</td>
+          <td class="num-ltr">${fmtClean(config.ils_pct)}%</td>
+          <td class="num-ltr">${fmtClean(config.ils_min)} ₪</td>
+          <td class="num-ltr">${bp(config.ils_min, config.ils_pct)}</td>
+        </tr>
+        <tr>
+          <td>يورو / باوند (دفع شيكل)</td>
+          <td class="num-ltr">${fmtClean(config.fc_pct)}%</td>
+          <td class="num-ltr">${fmtClean(config.fc_min)} ₪</td>
+          <td class="num-ltr">${bp(config.fc_min, config.fc_pct)}</td>
+        </tr>
+        <tr>
+          <td>يورو / باوند (حوالة מס"ב)</td>
+          <td class="num-ltr">${fmtClean(config.fc_masav_pct)}%</td>
+          <td class="num-ltr">${fmtClean(config.fc_min)} ₪</td>
+          <td class="num-ltr">${bp(config.fc_min, config.fc_masav_pct)}</td>
+        </tr>
+        <tr>
+          <td>يورو / باوند (أوراق מט"ח)</td>
+          <td class="num-ltr">${fmtClean(config.fc_cash_pct)}%</td>
+          <td class="num-ltr">${fmtClean(config.fc_cash_min)} ₪</td>
+          <td class="num-ltr">${bp(config.fc_cash_min, config.fc_cash_pct)}</td>
+        </tr>
+      `;
+
+      document.getElementById("info-smart-tip").innerHTML =
+        `لتفادي دفع نسبة أعلى من المقرّر بالشيكل: تجنّب الشحن أقل من <span class="num-ltr">${bp(config.ils_min, config.ils_pct)}</span> لأنك بتدفع <span class="num-ltr">${fmtClean(config.ils_min)} ₪</span> ثابتة على أي حال. وللعملات الأجنبية، نقطة التعادل عند الدفع بالشيكل هي <span class="num-ltr">${bp(config.fc_min, config.fc_pct)}</span>.`;
+    }
+
+    function populateSettingsInputs() {
+      document.getElementById("cfg-ils-pct").value = config.ils_pct;
+      document.getElementById("cfg-ils-min").value = config.ils_min;
+      document.getElementById("cfg-fc-pct").value = config.fc_pct;
+      document.getElementById("cfg-masav-pct").value = config.fc_masav_pct;
+      document.getElementById("cfg-fc-min").value = config.fc_min;
+      document.getElementById("cfg-fccash-pct").value = config.fc_cash_pct;
+      document.getElementById("cfg-fccash-min").value = config.fc_cash_min;
+    }
+
+    function saveConfigFromInputs() {
+      config.ils_pct = num(document.getElementById("cfg-ils-pct").value, DEFAULT_CONFIG.ils_pct);
+      config.ils_min = num(document.getElementById("cfg-ils-min").value, DEFAULT_CONFIG.ils_min);
+      config.fc_pct = num(document.getElementById("cfg-fc-pct").value, DEFAULT_CONFIG.fc_pct);
+      config.fc_masav_pct = num(document.getElementById("cfg-masav-pct").value, DEFAULT_CONFIG.fc_masav_pct);
+      config.fc_min = num(document.getElementById("cfg-fc-min").value, DEFAULT_CONFIG.fc_min);
+      config.fc_cash_pct = num(document.getElementById("cfg-fccash-pct").value, DEFAULT_CONFIG.fc_cash_pct);
+      config.fc_cash_min = num(document.getElementById("cfg-fccash-min").value, DEFAULT_CONFIG.fc_cash_min);
+      persistConfig();
+      updateMethodButtons();
+      renderInfoTable();
+      calculate();
+    }
+
+    function persistConfig() {
+      writeStorage(STORAGE_CFG, JSON.stringify(config));
+    }
+
+    function armConfirm(btn, key, originalText, confirmText, action) {
+      if (btn.classList.contains("armed")) {
+        clearTimeout(armTimers[key]);
+        btn.classList.remove("armed");
+        btn.textContent = originalText;
+        action();
+        return;
+      }
+      btn.classList.add("armed");
+      btn.textContent = confirmText;
+      armTimers[key] = setTimeout(() => {
+        btn.classList.remove("armed");
+        btn.textContent = originalText;
+      }, 3000);
+    }
+
+    function confirmResetConfig(btn) {
+      armConfirm(
+        btn,
+        "reset",
+        "إرجاع تسعيرة البريد الافتراضية (2026)",
+        "اضغط كمان مرة لتأكيد الإرجاع",
+        () => {
+          config = { ...DEFAULT_CONFIG };
+          persistConfig();
+          populateSettingsInputs();
+          document.getElementById("usd-rate-input").value = config.rate_USD;
+          if (currentCurrency !== "ILS") {
+            document.getElementById("exchange-rate-input").value =
+              currentCurrency === "EUR" ? config.rate_EUR : config.rate_GBP;
+          }
+          updateMethodButtons();
+          renderInfoTable();
+          calculate();
+        }
+      );
+    }
+
+    function confirmClearHistory(btn) {
+      armConfirm(
+        btn,
+        "clear",
+        "مسح سجل العمليات",
+        "اضغط كمان مرة لتأكيد المسح",
+        () => {
+          history = [];
+          try { localStorage.removeItem(STORAGE_HIST); } catch (e) {}
+          renderHistory();
+        }
+      );
+    }
+
+    function init() {
+      try {
+        const savedCfg = JSON.parse(readStorage(STORAGE_CFG, "null"));
+        if (savedCfg && typeof savedCfg === "object") config = { ...DEFAULT_CONFIG, ...savedCfg };
+      } catch (e) {}
+
+      try {
+        const savedHist = JSON.parse(readStorage(STORAGE_HIST, "[]"));
+        if (Array.isArray(savedHist)) history = savedHist;
+      } catch (e) {}
+
+      // Default to dark mode so status bar text on iOS black-translucent stays crisp
+      const savedTheme = readStorage(STORAGE_THEME, "dark");
+      applyTheme(savedTheme);
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (readStorage(STORAGE_THEME, "dark") === "auto") applyTheme("auto");
+        });
+      }
+
+      setupManifest();
+      populateSettingsInputs();
+      updateMethodButtons();
+      updateInputLabels();
+      updateQuickChips();
+      renderInfoTable();
+      renderHistory();
+      calculate();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
